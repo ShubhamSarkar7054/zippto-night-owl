@@ -1,8 +1,10 @@
 import pandas as pd, plotly.express as px, streamlit as st
 
 st.set_page_config(page_title="Zippto Night Owl", layout="wide")
-s, cost, exp, audit = [pd.read_csv(f"summary/{n}.csv") for n in ("sales", "store_cost", "experiment", "audit")]
-
+s = pd.read_csv("sales (3).csv")
+cost = pd.read_csv("store_cost.csv")
+exp = pd.read_csv("experiment.csv")
+audit = pd.read_csv("audit.csv")
 st.title("Zippto Night Owl: do late-night orders make money?")
 st.caption("Delivered orders since 28 Sep 2026 (IST). Night = 00:00 to 04:00.")
 cities = st.sidebar.multiselect("City", sorted(s.city.unique()), sorted(s.city.unique()))
